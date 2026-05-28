@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le Vault · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-role="archiviste" data-active="vault">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Coffre-fort / <b>Le Vault</b> / 2026 / Contrats</div>
+      <h1>Coffre-fort numérique — 142 318 documents scellés</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtrer</button>
+      <button class="btn btn-ghost"><i data-lucide="layout-list"></i> Liste</button>
+      <button class="btn btn-gold"><i data-lucide="folder-plus"></i> Nouveau dossier</button>
+    </div>
+  </div>
+
+  <!-- breadcrumb path -->
+  <div style="display:flex;gap:8px;align-items:center;margin-bottom:16px;font-size:13px">
+    <span class="chip" style="background:var(--navy-800);color:#fff;border-color:var(--navy-800)"><i data-lucide="folder-lock" style="width:13px;height:13px"></i> Vault</span>
+    <i data-lucide="chevron-right" style="width:14px;height:14px;color:var(--slate-500)"></i>
+    <span class="chip">2026</span>
+    <i data-lucide="chevron-right" style="width:14px;height:14px;color:var(--slate-500)"></i>
+    <span class="chip">Contrats</span>
+  </div>
+
+  <h3 style="margin:0 0 12px;font-size:11px;color:var(--slate-500);letter-spacing:1.5px;text-transform:uppercase">Années</h3>
+  <div class="folder-grid" style="margin-bottom:28px">
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2026</h4><div class="info">8 412 docs · 240 GB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2025</h4><div class="info">31 822 docs · 1.2 TB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2024</h4><div class="info">28 416 docs · 980 GB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2023</h4><div class="info">25 102 docs · 870 GB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2022</h4><div class="info">22 940 docs · 760 GB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2021</h4><div class="info">19 318 docs · 640 GB</div></div>
+    <div class="folder yellow"><div class="ic"></div><i data-lucide="lock" class="lock" style="width:14px;height:14px"></i><h4>2020</h4><div class="info">6 308 docs · 220 GB</div></div>
+    <div class="folder" style="background:#fff;border:2px dashed var(--slate-300);box-shadow:none;color:var(--slate-500)"><div class="ic" style="background:repeating-linear-gradient(45deg,#E4E8EF,#E4E8EF 4px,#F2F5FA 4px,#F2F5FA 8px)"></div><h4 style="color:var(--slate-700)">Avant 2020</h4><div class="info">Archives froides</div></div>
+  </div>
+
+  <h3 style="margin:0 0 12px;font-size:11px;color:var(--slate-500);letter-spacing:1.5px;text-transform:uppercase">Catégories juridiques (2026)</h3>
+  <div class="folder-grid" style="margin-bottom:28px">
+    <div class="folder blue"><div class="ic"></div><h4>Contrats</h4><div class="info">2 412 docs · 84 GB</div></div>
+    <div class="folder blue"><div class="ic"></div><h4>Procurations</h4><div class="info">812 docs · 18 GB</div></div>
+    <div class="folder blue"><div class="ic"></div><h4>Statuts &amp; sociétés</h4><div class="info">1 184 docs · 42 GB</div></div>
+    <div class="folder blue"><div class="ic"></div><h4>Actes notariés</h4><div class="info">2 020 docs · 71 GB</div></div>
+    <div class="folder green"><div class="ic"></div><h4>Procédures judiciaires</h4><div class="info">912 docs · 28 GB</div></div>
+    <div class="folder green"><div class="ic"></div><h4>Conventions collectives</h4><div class="info">218 docs · 6 GB</div></div>
+    <div class="folder red"><div class="ic"></div><i data-lucide="alert-triangle" class="lock" style="width:14px;height:14px;color:#fff"></i><h4>Litiges &amp; contentieux</h4><div class="info">512 docs · 22 GB · sensibles</div></div>
+    <div class="folder yellow"><div class="ic"></div><h4>Divers</h4><div class="info">342 docs · 9 GB</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Documents récents — Contrats / 2026</h3><div class="sub">12 derniers ajouts</div></div>
+    <table class="data">
+      <thead><tr><th>Document</th><th>Hash</th><th>Date scellement</th><th>Conservation</th><th>Statut</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><i data-lucide="file-text" style="width:14px;height:14px;vertical-align:-2px;color:var(--red-500)"></i> <b>Contrat Bail Veridia SARL</b><div class="cell-id">DOC-09182 · 2.4 MB</div></td><td class="cell-mono">0x8F4A…2D4F</td><td>13/03/2026</td><td>10 ans</td><td><span class="badge badge-archive">Archivé</span></td><td><button class="btn btn-ghost"><i data-lucide="eye"></i></button></td></tr>
+        <tr><td><i data-lucide="file-text" style="width:14px;height:14px;vertical-align:-2px;color:var(--red-500)"></i> <b>Convention CDI Maroc</b><div class="cell-id">DOC-09176 · 690 KB</div></td><td class="cell-mono">0x1F92…77C8</td><td>11/03/2026</td><td>5 ans</td><td><span class="badge badge-archive">Archivé</span></td><td><button class="btn btn-ghost"><i data-lucide="eye"></i></button></td></tr>
+        <tr><td><i data-lucide="file-text" style="width:14px;height:14px;vertical-align:-2px;color:var(--red-500)"></i> <b>Pacte d'associés Cabinet Loyer</b><div class="cell-id">DOC-09177 · 1.8 MB</div></td><td class="cell-mono">0x6B7E…44A1</td><td>10/03/2026</td><td>10 ans</td><td><span class="badge badge-archive">Archivé</span></td><td><button class="btn btn-ghost"><i data-lucide="eye"></i></button></td></tr>
+        <tr><td><i data-lucide="file-text" style="width:14px;height:14px;vertical-align:-2px;color:var(--red-500)"></i> <b>Acte cession parts ABC/XYZ</b><div class="cell-id">DOC-09171 · 2.1 MB</div></td><td class="cell-mono">0x3AB1…E5F0</td><td>05/03/2026</td><td>10 ans</td><td><span class="badge badge-archive">Archivé</span></td><td><button class="btn btn-ghost"><i data-lucide="eye"></i></button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+</body>
+</html>

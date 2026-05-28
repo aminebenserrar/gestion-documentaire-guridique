@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Command Center · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-role="admin" data-active="command-center">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Pilotage / <b>System Command Center</b></div>
+      <h1>Bienvenue, Adam — vue d'ensemble du système</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="download"></i> Export PDF</button>
+      <button class="btn btn-gold"><i data-lucide="zap"></i> Audit instantané</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-head"><span class="label">Utilisateurs actifs</span><div class="ic"><i data-lucide="users"></i></div></div><div class="value">1 284</div><div class="delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> +12.4% vs sem. dernière</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Volume de stockage</span><div class="ic"><i data-lucide="hard-drive"></i></div></div><div class="value">8.42 TB</div><div class="delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> +320 GB ce mois</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Documents archivés</span><div class="ic"><i data-lucide="archive"></i></div></div><div class="value">142 318</div><div class="delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> +1 842 / 24h</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Intégrité système</span><div class="ic"><i data-lucide="shield-check"></i></div></div><div class="value">99.98%</div><div class="delta up"><i data-lucide="check" style="width:14px;height:14px"></i> Tous les hash valides</div></div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns:2fr 1fr">
+    <div class="card">
+      <div class="card-header">
+        <div><h3>Évolution des archives — 12 derniers mois</h3><div class="sub">Saisis · Validés · Archivés · Rejetés</div></div>
+        <div style="display:flex;gap:6px">
+          <span class="chip" style="background:#EEF1F6">Mensuel</span>
+          <span class="chip" style="background:rgba(201,162,75,.12);border-color:var(--gold-500);color:var(--gold-600)">Annuel</span>
+        </div>
+      </div>
+      <div class="card-body" style="height:320px"><canvas id="lineChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>Répartition par statut</h3><div class="sub">temps réel</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div style="height:200px;width:100%"><canvas id="donutChart"></canvas></div>
+        <div style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px">
+          <div><span class="badge badge-saisi">Saisi</span><div class="muted" style="margin-top:4px">28 412 documents</div></div>
+          <div><span class="badge badge-valide">Validé</span><div class="muted" style="margin-top:4px">61 094 documents</div></div>
+          <div><span class="badge badge-archive">Archivé</span><div class="muted" style="margin-top:4px">142 318 documents</div></div>
+          <div><span class="badge badge-rejete">Rejeté</span><div class="muted" style="margin-top:4px">2 471 documents</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="grid-2" style="grid-template-columns:2fr 1fr">
+    <div class="card">
+      <div class="card-header"><div><h3>Heatmap des connexions — 26 dernières semaines</h3><div class="sub">7 jours × 26 colonnes</div></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:11px;color:var(--slate-500)">
+          Moins <span class="cell" style="width:12px;height:12px;border-radius:3px;background:var(--slate-200);display:inline-block"></span>
+          <span class="cell" style="width:12px;height:12px;border-radius:3px;background:#D8E3F4;display:inline-block"></span>
+          <span class="cell" style="width:12px;height:12px;border-radius:3px;background:#9DB7DD;display:inline-block"></span>
+          <span class="cell" style="width:12px;height:12px;border-radius:3px;background:#4F78B5;display:inline-block"></span>
+          <span class="cell" style="width:12px;height:12px;border-radius:3px;background:var(--navy-800);display:inline-block"></span> Plus
+        </div>
+      </div>
+      <div class="card-body"><div class="heatmap" id="heatmap"></div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>Activité système</h3><div class="sub">live</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">Charge CPU</div><div class="muted" style="font-size:11.5px">cluster prod-01</div></div><div style="font-weight:700;color:var(--green-500)">38%</div></div>
+        <div class="progress green"><span style="width:38%"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">Mémoire</div><div class="muted" style="font-size:11.5px">42 / 64 GB</div></div><div style="font-weight:700;color:var(--amber-500)">66%</div></div>
+        <div class="progress"><span style="width:66%"></span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:600">Latence API</div><div class="muted" style="font-size:11.5px">p95</div></div><div style="font-weight:700;color:var(--green-500)">82 ms</div></div>
+        <div class="progress green"><span style="width:18%"></span></div>
+        <div class="divider"></div>
+        <div style="font-size:12px;color:var(--slate-700);display:flex;flex-direction:column;gap:8px">
+          <div><i data-lucide="circle-check" style="width:14px;height:14px;color:var(--green-500);vertical-align:-3px"></i> Sauvegarde 04:00 — OK (4.2 GB)</div>
+          <div><i data-lucide="circle-check" style="width:14px;height:14px;color:var(--green-500);vertical-align:-3px"></i> Vérification hashes — 142 318 / 142 318</div>
+          <div><i data-lucide="alert-triangle" style="width:14px;height:14px;color:var(--amber-500);vertical-align:-3px"></i> 3 sessions suspectes mises en quarantaine</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  // line chart
+  new Chart(document.getElementById('lineChart'),{
+    type:'line',
+    data:{labels:['Jan','Fév','Mar','Avr','Mai','Jun','Jul','Aoû','Sep','Oct','Nov','Déc'],
+      datasets:[
+        {label:'Saisis',data:[420,512,604,540,720,810,890,950,1020,1110,1280,1420],borderColor:'#6A7787',backgroundColor:'rgba(106,119,135,.08)',fill:true,tension:.35,borderWidth:2},
+        {label:'Validés',data:[380,470,560,510,690,770,840,910,980,1080,1240,1380],borderColor:'#16A34A',backgroundColor:'rgba(22,163,74,.08)',fill:true,tension:.35,borderWidth:2},
+        {label:'Archivés',data:[300,420,510,490,640,720,800,880,940,1040,1190,1330],borderColor:'#0B1F3A',backgroundColor:'rgba(11,31,58,.08)',fill:true,tension:.35,borderWidth:2.5},
+        {label:'Rejetés',data:[28,32,40,36,52,48,55,60,58,72,84,90],borderColor:'#DC2626',backgroundColor:'rgba(220,38,38,.05)',fill:true,tension:.35,borderWidth:2}
+      ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}},scales:{y:{grid:{color:'#EEF1F6'}},x:{grid:{display:false}}}}
+  });
+  new Chart(document.getElementById('donutChart'),{
+    type:'doughnut',
+    data:{labels:['Saisi','Validé','Archivé','Rejeté'],datasets:[{data:[28412,61094,142318,2471],backgroundColor:['#6A7787','#16A34A','#0B1F3A','#DC2626'],borderWidth:0}]},
+    options:{cutout:'68%',plugins:{legend:{display:false}}}
+  });
+  // heatmap
+  const hm=document.getElementById('heatmap');hm.innerHTML='';
+  for(let i=0;i<7*26;i++){const r=Math.random();let c='';if(r>.85)c='l4';else if(r>.6)c='l3';else if(r>.35)c='l2';else if(r>.15)c='l1';hm.insertAdjacentHTML('beforeend',`<div class="cell ${c}"></div>`);}
+});
+</script>
+</body>
+</html>

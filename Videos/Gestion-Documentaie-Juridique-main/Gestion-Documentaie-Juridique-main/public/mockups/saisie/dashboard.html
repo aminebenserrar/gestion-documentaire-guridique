@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes Statistiques · Saisie · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-role="saisie" data-active="dashboard">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Productivité / <b>Mes Statistiques</b></div>
+      <h1>Bonjour Nora — semaine du 19 mai au 25 mai 2026</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="calendar"></i> Cette semaine</button>
+      <button class="btn btn-gold"><i data-lucide="upload-cloud"></i> Numériser un document</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-head"><span class="label">Saisis aujourd'hui</span><div class="ic"><i data-lucide="file-plus"></i></div></div><div class="value">12</div><div class="delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> +3 vs hier</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Validés cette semaine</span><div class="ic"><i data-lucide="check-circle-2"></i></div></div><div class="value">38</div><div class="delta up"><i data-lucide="trending-up" style="width:14px;height:14px"></i> 95% taux d'acceptation</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">En attente</span><div class="ic"><i data-lucide="clock"></i></div></div><div class="value">7</div><div class="delta"><i data-lucide="minus" style="width:14px;height:14px"></i> stable</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Rejetés</span><div class="ic"><i data-lucide="x-circle"></i></div></div><div class="value">2</div><div class="delta down"><i data-lucide="trending-down" style="width:14px;height:14px"></i> -1 vs sem.</div></div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns:1fr 2fr">
+    <div class="card">
+      <div class="card-header"><h3>🎯 Objectif de la semaine</h3><div class="sub">cible : 50 documents</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+        <div class="gauge">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="64" fill="none" stroke="#E4E8EF" stroke-width="14"/>
+            <circle cx="80" cy="80" r="64" fill="none" stroke="url(#g1)" stroke-width="14" stroke-linecap="round"
+              stroke-dasharray="402" stroke-dashoffset="40"/>
+            <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0%" stop-color="#C9A24B"/><stop offset="100%" stop-color="#B07B2E"/></linearGradient></defs>
+          </svg>
+          <div class="center"><div><div class="v">45<span style="font-size:14px;color:var(--slate-500)">/50</span></div><div class="l">90% atteint</div></div></div>
+        </div>
+        <div style="text-align:center;font-size:13px;color:var(--slate-700)">Encore <b>5 documents</b> pour atteindre votre objectif. Vous êtes <b style="color:var(--green-500)">3<sup>e</sup></b> sur 8 saisistes ce mois-ci.</div>
+        <div style="display:flex;gap:8px;width:100%">
+          <div style="flex:1;padding:10px;border:1px solid var(--slate-200);border-radius:10px;text-align:center"><div class="muted" style="font-size:11px">Streak 🔥</div><div style="font-weight:700;color:var(--gold-600)">12 jours</div></div>
+          <div style="flex:1;padding:10px;border:1px solid var(--slate-200);border-radius:10px;text-align:center"><div class="muted" style="font-size:11px">XP gagnés</div><div style="font-weight:700;color:var(--navy-800)">2 410</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>Activité — 14 derniers jours</h3><div class="sub">documents saisis par jour</div></div>
+      <div class="card-body" style="height:260px"><canvas id="bar"></canvas></div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="card">
+    <div class="card-header"><h3>Historique d'activité personnel</h3><div class="sub">en temps réel</div></div>
+    <div class="card-body">
+      <div class="timeline">
+        <div class="step done"><h4>Document saisi <span class="badge badge-saisi" style="margin-left:6px">Saisi</span></h4><div class="time">Aujourd'hui · 14:42 · DOC-09182 — Contrat Bail Commercial Veridia SARL</div><p>2.4 MB · 14 pages · Métadonnées : 12 champs renseignés</p></div>
+        <div class="step done"><h4>Document validé par Y. Taleb <span class="badge badge-valide" style="margin-left:6px">Validé</span></h4><div class="time">Aujourd'hui · 11:08 · DOC-09181 — Procuration générale</div></div>
+        <div class="step done"><h4>Métadonnées corrigées <span class="badge badge-saisi" style="margin-left:6px">Saisi</span></h4><div class="time">Hier · 17:22 · DOC-09176 — ajout du champ "Durée"</div></div>
+        <div class="step done"><h4>Document rejeté — à corriger <span class="badge badge-rejete" style="margin-left:6px">Rejeté</span></h4><div class="time">Hier · 09:15 · DOC-09179 — Motif : signature manquante p.3</div><p style="color:var(--red-500)">⚠ Action requise : recharger le scan complet.</p></div>
+        <div class="step done"><h4>Document archivé <span class="badge badge-archive" style="margin-left:6px">Archivé</span></h4><div class="time">Lundi · 16:00 · DOC-09173 — Bail emphytéotique Tanger</div></div>
+      </div>
+    </div>
+  </div>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  new Chart(document.getElementById('bar'),{
+    type:'bar',
+    data:{labels:['L','M','M','J','V','S','D','L','M','M','J','V','S','D'],
+      datasets:[{label:'Saisis',data:[6,8,5,9,7,2,0,11,9,12,8,10,3,1],backgroundColor:'#C9A24B',borderRadius:6},
+                {label:'Validés',data:[5,7,4,8,6,2,0,10,8,11,7,9,3,1],backgroundColor:'#16A34A',borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}},scales:{y:{grid:{color:'#EEF1F6'}},x:{grid:{display:false}}}}
+  });
+});
+</script>
+</body>
+</html>

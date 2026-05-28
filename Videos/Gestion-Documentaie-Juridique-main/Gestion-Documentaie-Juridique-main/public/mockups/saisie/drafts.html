@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Brouillons & Saisies · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-role="saisie" data-active="drafts">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Productivité / <b>Brouillons &amp; Saisies</b></div>
+      <h1>Mes documents — 24 brouillons · 12 en validation · 3 rejetés</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtrer</button>
+      <button class="btn btn-ghost"><i data-lucide="layout-grid"></i> Vue grille</button>
+      <button class="btn btn-gold"><i data-lucide="plus"></i> Nouveau document</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <span class="chip" style="background:var(--navy-800);color:#fff;border-color:var(--navy-800)">Tous · 39</span>
+    <span class="chip">Brouillons · 24</span>
+    <span class="chip">En validation · 12</span>
+    <span class="chip">Rejetés · 3</span>
+    <span class="chip" style="margin-left:auto;background:#fff"><i data-lucide="search" style="width:13px;height:13px"></i> Rechercher dans mes saisies</span>
+  </div>
+
+  <div class="card">
+    <div id="rich-list"></div>
+  </div>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+const items=[
+  {id:'DOC-09182',name:'Contrat de Bail Commercial — Veridia SARL',type:'Contrat',pages:14,size:'2.4 MB',date:'Aujourd\'hui · 14:42',status:'saisi',meta:['Locataire : Veridia SARL','Bailleur : Atlas Patrimoine','Durée : 9 ans','Loyer : 28 000 MAD/mois'],progress:80},
+  {id:'DOC-09181',name:'Procuration générale — A. Berrada',type:'Procuration',pages:3,size:'860 KB',date:'Aujourd\'hui · 11:08',status:'valide',meta:['Mandant : A. Berrada','Mandataire : K. Idrissi','Portée : actes patrimoniaux'],progress:100},
+  {id:'DOC-09179',name:'Avenant n°4 — Société FOM',type:'Avenant',pages:5,size:'1.1 MB',date:'Hier · 09:15',status:'rejete',meta:['⚠ Signature manquante p.3','À recharger'],progress:30},
+  {id:'DOC-09176',name:'Convention CDI — DRH Maroc',type:'Contrat',pages:6,size:'690 KB',date:'Lun · 16:42',status:'archive',meta:['Salarié : M. Alaoui','Poste : Directeur Juridique','Date d\'effet : 01/06/2026'],progress:100},
+  {id:'DOC-09173',name:'Bail emphytéotique terrain Tanger',type:'Bail',pages:11,size:'3.2 MB',date:'01/03 · 10:11',status:'saisi',meta:['Surface : 4 280 m²','Durée : 99 ans'],progress:55},
+  {id:'DOC-09171',name:'Acte de cession parts sociales',type:'Acte',pages:8,size:'2.1 MB',date:'28/02 · 15:30',status:'valide',meta:['Cédant : Sté ABC','Cessionnaire : XYZ Holding','Parts : 4 200'],progress:100}
+];
+const map={saisi:'badge-saisi',valide:'badge-valide',archive:'badge-archive',rejete:'badge-rejete'};
+const lbl={saisi:'Saisi',valide:'Validé',archive:'Archivé',rejete:'Rejeté'};
+document.getElementById('rich-list').innerHTML=items.map(it=>`
+  <div style="display:flex;gap:18px;padding:18px 22px;border-bottom:1px solid var(--slate-200);align-items:flex-start">
+    <div class="thumb"></div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <span class="cell-id">${it.id}</span>
+        <span class="badge ${map[it.status]}">${lbl[it.status]}</span>
+        <span class="chip">${it.type}</span>
+      </div>
+      <h3 style="margin:0 0 4px;font-size:15px;color:var(--navy-900)">${it.name}</h3>
+      <div class="muted" style="font-size:12px;margin-bottom:8px">${it.pages} pages · ${it.size} · saisi ${it.date}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+        ${it.meta.map(m=>`<span class="chip" style="background:#fff">${m}</span>`).join('')}
+      </div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <div class="progress" style="flex:1;max-width:280px"><span style="width:${it.progress}%"></span></div>
+        <span style="font-size:11.5px;color:var(--slate-500)">Complétion ${it.progress}%</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <button class="btn btn-navy"><i data-lucide="edit-3"></i> Reprendre</button>
+      <button class="btn btn-ghost"><i data-lucide="eye"></i> Aperçu</button>
+      <button class="btn btn-ghost"><i data-lucide="more-horizontal"></i></button>
+    </div>
+  </div>
+`).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

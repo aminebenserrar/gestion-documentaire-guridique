@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Laboratoire de Révision · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .lab{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;height:calc(100vh - 64px - 26px - 80px)}
+  .pdf-viewer{background:#2A3340;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #1A2230}
+  .pdf-toolbar{background:#1F2731;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:12.5px;border-bottom:1px solid #0F1722}
+  .pdf-toolbar button{background:rgba(255,255,255,.06);color:#fff;border:0;padding:6px 10px;border-radius:6px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:12px}
+  .pdf-toolbar button:hover{background:rgba(255,255,255,.12)}
+  .pdf-stage{flex:1;overflow:auto;display:flex;justify-content:center;padding:24px;background:repeating-linear-gradient(45deg,#3A4756,#3A4756 8px,#2F3B47 8px,#2F3B47 16px)}
+  .pdf-page{background:#fff;width:520px;min-height:680px;box-shadow:0 12px 40px rgba(0,0,0,.4);padding:50px 56px;font-size:11.5px;color:#222;line-height:1.7;position:relative}
+  .pdf-page h2{font-size:14px;text-align:center;margin:0 0 4px}
+  .pdf-page h3{font-size:12px;margin:18px 0 6px;text-decoration:underline}
+  .pdf-page .stamp{position:absolute;bottom:60px;right:60px;color:#B07B2E;border:2px solid #B07B2E;padding:6px 12px;font-weight:700;font-size:10px;letter-spacing:2px;transform:rotate(-8deg);border-radius:6px;opacity:.85}
+  .meta-panel{display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-right:4px}
+  .field-grp{display:flex;flex-direction:column;gap:4px}
+  .field-grp label{font-size:11px;color:var(--slate-500);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+  .field-grp input,.field-grp select,.field-grp textarea{border:1px solid var(--slate-200);background:#fff;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;outline:none;transition:.15s;width:100%}
+  .field-grp input:focus,.field-grp select:focus,.field-grp textarea:focus{border-color:var(--navy-700);box-shadow:0 0 0 4px rgba(19,41,75,.08)}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:sticky;bottom:0;padding-top:14px;background:linear-gradient(180deg,transparent,var(--slate-100) 30%)}
+  .btn-mega{padding:22px;border-radius:14px;border:0;color:#fff;font-weight:700;font-size:15px;letter-spacing:.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.15s;box-shadow:var(--shadow-md)}
+  .btn-mega.ok{background:linear-gradient(180deg,#22C55E,#15803D)}
+  .btn-mega.ko{background:linear-gradient(180deg,#EF4444,#B91C1C)}
+  .btn-mega:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .btn-mega i{width:28px;height:28px}
+</style>
+</head>
+<body data-role="juridique" data-active="review">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Workflow / <b>Laboratoire de Révision</b> · DOC-09182</div>
+      <h1>Contrat de Bail Commercial — Veridia SARL</h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="badge badge-saisi">Saisi</span>
+      <span class="chip"><i data-lucide="user" style="width:13px;height:13px"></i> Saisi par Nora Benali</span>
+      <span class="chip"><i data-lucide="clock" style="width:13px;height:13px"></i> SLA 6h</span>
+      <button class="btn btn-ghost"><i data-lucide="message-square"></i> Commenter</button>
+    </div>
+  </div>
+
+  <div class="lab">
+    <!-- LEFT: PDF -->
+    <div class="pdf-viewer">
+      <div class="pdf-toolbar">
+        <button><i data-lucide="chevron-left" style="width:14px;height:14px"></i></button>
+        <span style="color:#A8B5C8">Page <b style="color:#fff">3</b> / 14</span>
+        <button><i data-lucide="chevron-right" style="width:14px;height:14px"></i></button>
+        <div style="width:1px;background:rgba(255,255,255,.1);height:18px;margin:0 4px"></div>
+        <button><i data-lucide="zoom-out" style="width:14px;height:14px"></i></button>
+        <span style="color:#A8B5C8">100%</span>
+        <button><i data-lucide="zoom-in" style="width:14px;height:14px"></i></button>
+        <div style="width:1px;background:rgba(255,255,255,.1);height:18px;margin:0 4px"></div>
+        <button><i data-lucide="highlighter" style="width:14px;height:14px"></i> Surligner</button>
+        <button><i data-lucide="message-circle" style="width:14px;height:14px"></i> Annoter</button>
+        <div style="margin-left:auto;display:flex;gap:8px">
+          <button><i data-lucide="download" style="width:14px;height:14px"></i></button>
+          <button><i data-lucide="printer" style="width:14px;height:14px"></i></button>
+          <button><i data-lucide="maximize-2" style="width:14px;height:14px"></i></button>
+        </div>
+      </div>
+      <div class="pdf-stage">
+        <div class="pdf-page">
+          <h2>CONTRAT DE BAIL COMMERCIAL</h2>
+          <div style="text-align:center;color:#666;font-size:10px">Référence : VRD-2026-0182 · Casablanca, le 12 mars 2026</div>
+          <h3>ENTRE LES SOUSSIGNÉS :</h3>
+          <p><b>D'UNE PART,</b> Atlas Patrimoine SA, société anonyme au capital de 8 400 000 MAD, dont le siège social est sis 22 rue Tafraout, Casablanca, immatriculée au RC sous le n° 124 581, représentée par son Président Directeur Général, Monsieur Karim El Idrissi, ci-après dénommée <b>« le Bailleur »</b>.</p>
+          <p><b>D'AUTRE PART,</b> Veridia SARL, société à responsabilité limitée au capital de 1 200 000 MAD, sise 14 boulevard Anfa, Casablanca, RC n° 89 412, représentée par sa Gérante, Madame Soraya Bennani, ci-après dénommée <b>« le Preneur »</b>.</p>
+          <h3>ARTICLE 1 — OBJET</h3>
+          <p>Le Bailleur donne à bail commercial au Preneur, qui accepte, les locaux situés au 14 boulevard Anfa à Casablanca, d'une superficie totale de 420 m², comprenant un rez-de-chaussée commercial et une mezzanine, en vue d'une exploitation à usage de cabinet juridique.</p>
+          <h3>ARTICLE 2 — DURÉE</h3>
+          <p>Le présent bail est consenti pour une durée de neuf (9) années entières et consécutives, qui commenceront à courir le 1<sup>er</sup> juin 2026 pour se terminer le 31 mai 2035.</p>
+          <h3>ARTICLE 3 — LOYER</h3>
+          <p>Le loyer annuel est fixé à la somme de trois cent trente-six mille dirhams (336 000 MAD), payable mensuellement et d'avance à raison de 28 000 MAD…</p>
+          <div class="stamp">À RÉVISER</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: meta + actions -->
+    <div class="meta-panel">
+      <div class="card">
+        <div class="card-header"><h3>Métadonnées du document</h3><div class="sub">12 champs · saisis par Nora Benali</div></div>
+        <div class="card-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="field-grp" style="grid-column:1/-1"><label>Intitulé</label><input value="Contrat de Bail Commercial — Veridia SARL"></div>
+          <div class="field-grp"><label>Type</label><select><option>Contrat de bail</option></select></div>
+          <div class="field-grp"><label>Référence interne</label><input value="VRD-2026-0182"></div>
+          <div class="field-grp"><label>Bailleur</label><input value="Atlas Patrimoine SA"></div>
+          <div class="field-grp"><label>Preneur</label><input value="Veridia SARL"></div>
+          <div class="field-grp"><label>Date d'effet</label><input type="date" value="2026-06-01"></div>
+          <div class="field-grp"><label>Durée</label><input value="9 ans"></div>
+          <div class="field-grp"><label>Loyer annuel (MAD)</label><input value="336 000"></div>
+          <div class="field-grp"><label>Surface (m²)</label><input value="420"></div>
+          <div class="field-grp" style="grid-column:1/-1"><label>Mots-clés</label>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="chip">bail</span><span class="chip">commercial</span><span class="chip">Casablanca</span><span class="chip">9 ans</span>
+              <span class="chip" style="background:var(--gold-100);border-color:var(--gold-500);color:var(--gold-600)">+ ajouter</span>
+            </div>
+          </div>
+          <div class="field-grp" style="grid-column:1/-1"><label>Notes du juriste</label><textarea rows="3" placeholder="Observations, points à corriger…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3>Vérifications de conformité</h3></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+          <div><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--green-500);vertical-align:-3px"></i> Signature des parties — <b>OK</b></div>
+          <div><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--green-500);vertical-align:-3px"></i> Mentions légales obligatoires — <b>OK</b></div>
+          <div><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--green-500);vertical-align:-3px"></i> Date de prise d'effet cohérente</div>
+          <div><i data-lucide="alert-triangle" style="width:16px;height:16px;color:var(--amber-500);vertical-align:-3px"></i> Clause de révision — <b>à confirmer</b></div>
+          <div><i data-lucide="check-circle-2" style="width:16px;height:16px;color:var(--green-500);vertical-align:-3px"></i> RC bailleur valide (n° 124 581)</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-mega ok"><i data-lucide="shield-check"></i> VALIDER LA CONFORMITÉ</button>
+        <button class="btn-mega ko"><i data-lucide="x-octagon"></i> REJETER LE DOCUMENT</button>
+      </div>
+    </div>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+</body>
+</html>

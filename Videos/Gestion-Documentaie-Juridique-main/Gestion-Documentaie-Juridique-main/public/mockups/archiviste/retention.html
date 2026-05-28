@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plan de Rétention · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .timeline-h{position:relative;padding:60px 0 30px;margin-top:10px}
+  .timeline-h .axis{position:absolute;left:0;right:0;top:90px;height:6px;background:linear-gradient(90deg,var(--green-500) 0%,var(--green-500) 25%,var(--amber-500) 25%,var(--amber-500) 65%,var(--red-500) 65%,var(--red-500) 100%);border-radius:3px}
+  .timeline-h .markers{display:grid;grid-template-columns:repeat(11,1fr);position:relative;z-index:2}
+  .timeline-h .mk{text-align:center;position:relative}
+  .timeline-h .mk::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--slate-300)}
+  .timeline-h .mk.major::before{background:var(--navy-800);border-color:#fff;box-shadow:0 0 0 4px var(--navy-800);width:18px;height:18px;top:14px}
+  .timeline-h .mk.legal::before{background:var(--red-500);border-color:#fff;box-shadow:0 0 0 4px var(--red-500);width:18px;height:18px;top:14px}
+  .timeline-h .mk .y{font-weight:700;color:var(--navy-900);font-size:13px;margin-top:42px}
+  .timeline-h .mk .l{font-size:10.5px;color:var(--slate-500);text-transform:uppercase;letter-spacing:.6px}
+  .doc-pin{position:absolute;background:#fff;border:1px solid var(--slate-200);border-radius:10px;padding:8px 12px;box-shadow:var(--shadow-sm);font-size:11.5px;max-width:180px}
+  .doc-pin::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-7px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid #fff;filter:drop-shadow(0 1px 0 var(--slate-200))}
+  .doc-pin h5{margin:0 0 2px;font-size:12px;color:var(--navy-900)}
+  .doc-pin .muted{color:var(--slate-500);font-size:10.5px}
+</style>
+</head>
+<body data-role="archiviste" data-active="retention">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Coffre-fort / <b>Plan de Rétention</b></div>
+      <h1>Cycle de vie légal des documents — 142 318 documents suivis</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Toutes catégories</button>
+      <button class="btn btn-ghost"><i data-lucide="download"></i> Export plan</button>
+      <button class="btn btn-gold"><i data-lucide="trash-2"></i> Lancer destruction (12)</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi"><div class="kpi-head"><span class="label">Conservation 1 an</span><div class="ic" style="background:var(--green-100);color:var(--green-500)"><i data-lucide="leaf"></i></div></div><div class="value">8 412</div><div class="delta">documents · correspondances internes</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Conservation 5 ans</span><div class="ic" style="background:var(--amber-100);color:#92400E"><i data-lucide="briefcase"></i></div></div><div class="value">42 184</div><div class="delta">documents · contrats commerciaux</div></div>
+    <div class="kpi"><div class="kpi-head"><span class="label">Conservation 10 ans</span><div class="ic" style="background:var(--red-100);color:var(--red-500)"><i data-lucide="shield"></i></div></div><div class="value">91 722</div><div class="delta">documents · actes &amp; statuts</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><h3>Frise de rétention — 0 à 10 ans</h3><div class="sub">documents groupés par échéance légale de destruction</div></div>
+    <div class="card-body">
+      <div class="timeline-h">
+        <div class="axis"></div>
+        <div class="doc-pin" style="left:6%;top:0">
+          <h5><span class="badge badge-archive" style="font-size:9px;padding:2px 5px">Archivé</span></h5>
+          <div style="font-weight:600;color:var(--navy-900);margin-top:4px">Note interne RH</div>
+          <div class="muted">3 240 docs · destruction 31/12/2026</div>
+        </div>
+        <div class="doc-pin" style="left:30%;top:0">
+          <h5><span class="badge badge-archive" style="font-size:9px;padding:2px 5px">Archivé</span></h5>
+          <div style="font-weight:600;color:var(--navy-900);margin-top:4px">Contrat commercial</div>
+          <div class="muted">12 080 docs · destruction 2031</div>
+        </div>
+        <div class="doc-pin" style="left:62%;top:0">
+          <h5><span class="badge badge-archive" style="font-size:9px;padding:2px 5px">Archivé</span></h5>
+          <div style="font-weight:600;color:var(--navy-900);margin-top:4px">Pacte d'actionnaires</div>
+          <div class="muted">2 412 docs · destruction 2034</div>
+        </div>
+        <div class="doc-pin" style="left:88%;top:0;border-color:var(--red-500)">
+          <h5><span class="badge badge-rejete" style="font-size:9px;padding:2px 5px">À détruire</span></h5>
+          <div style="font-weight:600;color:var(--navy-900);margin-top:4px">Acte notarié 2016</div>
+          <div class="muted">12 docs · échéance dépassée</div>
+        </div>
+        <div class="markers">
+          <div class="mk"><div class="y">0</div><div class="l">Aujourd'hui</div></div>
+          <div class="mk"><div class="y">+1 an</div></div>
+          <div class="mk major"><div class="y">+1 an</div><div class="l">Seuil 1 an</div></div>
+          <div class="mk"><div class="y">+2 ans</div></div>
+          <div class="mk"><div class="y">+3 ans</div></div>
+          <div class="mk"><div class="y">+4 ans</div></div>
+          <div class="mk major"><div class="y">+5 ans</div><div class="l">Seuil 5 ans</div></div>
+          <div class="mk"><div class="y">+6 ans</div></div>
+          <div class="mk"><div class="y">+7 ans</div></div>
+          <div class="mk"><div class="y">+8 ans</div></div>
+          <div class="mk legal"><div class="y">+10 ans</div><div class="l">Destruction légale</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="card">
+    <div class="card-header"><h3>Documents arrivant à échéance — 90 prochains jours</h3><div class="sub">12 documents à détruire après validation</div></div>
+    <table class="data">
+      <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Document</th><th>Catégorie</th><th>Archivé le</th><th>Conservation</th><th>Échéance</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox"></td><td class="cell-id">DOC-04102</td><td><b>Note interne RH 2025-Q2</b></td><td>Note interne</td><td>15/06/2025</td><td>1 an</td><td><span style="color:var(--red-500);font-weight:600">Dans 21 j</span></td><td><button class="btn btn-danger"><i data-lucide="trash-2"></i> Détruire</button></td></tr>
+        <tr><td><input type="checkbox"></td><td class="cell-id">DOC-04098</td><td><b>Correspondance fournisseur Q3</b></td><td>Note interne</td><td>22/06/2025</td><td>1 an</td><td><span style="color:var(--red-500);font-weight:600">Dans 28 j</span></td><td><button class="btn btn-danger"><i data-lucide="trash-2"></i> Détruire</button></td></tr>
+        <tr><td><input type="checkbox"></td><td class="cell-id">DOC-02011</td><td><b>Contrat fournisseur 2021</b></td><td>Contrat commercial</td><td>10/05/2021</td><td>5 ans</td><td><span style="color:var(--amber-500);font-weight:600">Dans 56 j</span></td><td><button class="btn btn-ghost"><i data-lucide="archive-restore"></i> Prolonger</button></td></tr>
+        <tr><td><input type="checkbox"></td><td class="cell-id">DOC-02008</td><td><b>Note de service 2025-08</b></td><td>Note interne</td><td>11/08/2025</td><td>1 an</td><td><span style="color:var(--amber-500);font-weight:600">Dans 78 j</span></td><td><button class="btn btn-danger"><i data-lucide="trash-2"></i> Détruire</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+</body>
+</html>

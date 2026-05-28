@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Kanban Validation · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+</head>
+<body data-role="juridique" data-active="kanban">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Workflow / <b>Kanban de Validation Juridique</b></div>
+      <h1>Pipeline de validation — 18 documents en cours</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="users"></i> Mon équipe</button>
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtrer</button>
+      <button class="btn btn-gold"><i data-lucide="clock"></i> SLA &lt; 24h (4)</button>
+    </div>
+  </div>
+
+  <div class="kanban">
+    <div class="kanban-col">
+      <header><div class="title"><span style="width:10px;height:10px;border-radius:50%;background:var(--slate-500);display:inline-block"></span> À RÉVISER</div><span class="count">7</span></header>
+      <div class="stack" id="col-1">
+        <div class="kanban-card priority-high"><div class="ref">DOC-09182</div><h4>Contrat Bail Commercial — Veridia SARL</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span><i data-lucide="clock" style="width:12px;height:12px;vertical-align:-2px"></i> SLA 6h</span><div class="avatars"><span>NB</span><span>YT</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09180</div><h4>Statuts SAS Atlas Industries</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>SLA 1j</span><div class="avatars"><span>KI</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09175</div><h4>Mainlevée hypothèque Casa-Rabat</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>SLA 2j</span><div class="avatars"><span>NB</span></div></div></div>
+        <div class="kanban-card priority-low"><div class="ref">DOC-09170</div><h4>Convention de partenariat Atlas-FOM</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>SLA 3j</span><div class="avatars"><span>KI</span><span>NB</span></div></div></div>
+        <div class="kanban-card priority-high"><div class="ref">DOC-09167</div><h4>Pacte d'actionnaires TechVentures</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span><i data-lucide="alert-triangle" style="width:12px;height:12px;color:#DC2626;vertical-align:-2px"></i> SLA 2h</span><div class="avatars"><span>NB</span></div></div></div>
+        <div class="kanban-card priority-low"><div class="ref">DOC-09165</div><h4>Mandat de gestion patrimoine</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>SLA 4j</span><div class="avatars"><span>KI</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09163</div><h4>Convention de cession FDC</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>SLA 1j</span><div class="avatars"><span>NB</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="kanban-col">
+      <header><div class="title"><span style="width:10px;height:10px;border-radius:50%;background:var(--amber-500);display:inline-block"></span> EN COURS D'ANALYSE</div><span class="count">6</span></header>
+      <div class="stack" id="col-2">
+        <div class="kanban-card priority-high"><div class="ref">DOC-09181</div><h4>Procuration générale — A. Berrada</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span><i data-lucide="message-square" style="width:12px;height:12px;vertical-align:-2px"></i> 3 commentaires</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09178</div><h4>Acte notarié vente villa Anfa</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span><i data-lucide="paperclip" style="width:12px;height:12px;vertical-align:-2px"></i> 2 annexes</span><div class="avatars"><span>YT</span><span>SK</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09177</div><h4>Pacte d'associés Cabinet Loyer</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>analyse fiscale</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card priority-low"><div class="ref">DOC-09169</div><h4>Avenant Convention collective</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>relecture finale</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card priority-mid"><div class="ref">DOC-09164</div><h4>Contrat de prestation IT</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>clauses RGPD</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card priority-low"><div class="ref">DOC-09161</div><h4>Bail emphytéotique 99 ans</h4><span class="badge badge-saisi">Saisi</span><div class="meta"><span>vérif. cadastre</span><div class="avatars"><span>YT</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="kanban-col">
+      <header><div class="title"><span style="width:10px;height:10px;border-radius:50%;background:var(--green-500);display:inline-block"></span> DÉCISION PRISE</div><span class="count">5</span></header>
+      <div class="stack" id="col-3">
+        <div class="kanban-card"><div class="ref">DOC-09176</div><h4>Convention CDI — DRH Maroc</h4><span class="badge badge-valide">Validé</span><div class="meta"><span>13/03 14:17</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card"><div class="ref">DOC-09174</div><h4>Procès-verbal AGE TechAtlas</h4><span class="badge badge-valide">Validé</span><div class="meta"><span>12/03 18:02</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card"><div class="ref">DOC-09173</div><h4>Bail emphytéotique Tanger</h4><span class="badge badge-rejete">Rejeté</span><div class="meta"><span style="color:var(--red-500)">non conforme art.5</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card"><div class="ref">DOC-09171</div><h4>Acte de cession parts sociales</h4><span class="badge badge-valide">Validé</span><div class="meta"><span>11/03 09:45</span><div class="avatars"><span>YT</span></div></div></div>
+        <div class="kanban-card"><div class="ref">DOC-09168</div><h4>Convention de divorce amiable</h4><span class="badge badge-rejete">Rejeté</span><div class="meta"><span style="color:var(--red-500)">pièce manquante</span><div class="avatars"><span>YT</span></div></div></div>
+      </div>
+    </div>
+  </div>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  ['col-1','col-2','col-3'].forEach(id=>{
+    new Sortable(document.getElementById(id),{group:'kanban',animation:180,ghostClass:'ghost'});
+  });
+});
+</script>
+<style>.ghost{opacity:.4;background:var(--gold-100)!important}</style>
+</body>
+</html>

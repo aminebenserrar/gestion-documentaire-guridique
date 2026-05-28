@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Galerie des Dossiers · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .case-card{background:#fff;border:1px solid var(--slate-200);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.22s;display:flex;flex-direction:column}
+  .case-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--gold-500)}
+  .case-cover{height:130px;background:linear-gradient(135deg,var(--navy-700),var(--navy-900));position:relative;overflow:hidden;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+  .case-cover.violet{background:linear-gradient(135deg,#5B21B6,#3B0764)}
+  .case-cover.emerald{background:linear-gradient(135deg,#047857,#064E3B)}
+  .case-cover.amber{background:linear-gradient(135deg,#B45309,#7C2D12)}
+  .case-cover.crimson{background:linear-gradient(135deg,#9F1239,#4C0519)}
+  .case-cover::after{content:"⚖";position:absolute;font-size:170px;right:-20px;bottom:-50px;opacity:.08}
+  .case-cover .ref{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-500);font-weight:700}
+  .case-cover h3{font-size:18px;margin:0;color:#fff;font-weight:600;line-height:1.3}
+  .case-body{padding:18px;flex:1;display:flex;flex-direction:column;gap:12px}
+  .meta-line{display:flex;justify-content:space-between;font-size:12px;color:var(--slate-700)}
+  .meta-line .muted{color:var(--slate-500)}
+  .case-foot{padding:14px 18px;border-top:1px solid var(--slate-200);display:flex;justify-content:space-between;align-items:center;background:var(--slate-100)}
+</style>
+</head>
+<body data-role="client" data-active="gallery">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Mon espace / <b>Galerie des Dossiers</b></div>
+      <h1>Mes dossiers juridiques — 12 dossiers actifs</h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="chip">Tous · 12</span>
+      <span class="chip">En cours · 3</span>
+      <span class="chip">Clos · 9</span>
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtrer</button>
+    </div>
+  </div>
+
+  <div class="gallery">
+
+    <div class="case-card">
+      <div class="case-cover">
+        <div class="ref">DOSSIER VRD-2026-018</div>
+        <h3>Bail commercial<br>Atlas Patrimoine</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Contrat commercial</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>14</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Statut global</span><span class="badge badge-archive">Archivé</span></div>
+        <div class="progress green"><span style="width:100%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Mis à jour il y a 2h</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-cover violet">
+        <div class="ref">DOSSIER VRD-2026-017</div>
+        <h3>Pacte d'associés<br>Cabinet Loyer</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Pacte d'actionnaires</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>22</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Statut global</span><span class="badge badge-valide">Validé</span></div>
+        <div class="progress green"><span style="width:90%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Mis à jour hier</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-cover emerald">
+        <div class="ref">DOSSIER VRD-2026-016</div>
+        <h3>Convention CDI<br>DRH Maroc</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Contrat de travail</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>6</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Statut global</span><span class="badge badge-archive">Archivé</span></div>
+        <div class="progress green"><span style="width:100%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Clos le 12/03/2026</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-cover amber">
+        <div class="ref">DOSSIER VRD-2026-015</div>
+        <h3>Acte de cession<br>parts ABC / XYZ</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Cession de parts</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>8</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Statut global</span><span class="badge badge-saisi">En cours</span></div>
+        <div class="progress"><span style="width:65%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Mis à jour il y a 30 min</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-cover crimson">
+        <div class="ref">DOSSIER VRD-2026-014</div>
+        <h3>Litige<br>Veridia c/ FOM SA</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Contentieux commercial</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>32</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Audience</span><span style="color:var(--red-500);font-weight:600">26/05 · 14:00</span></div>
+        <div class="progress"><span style="width:42%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Sensible · accès restreint</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-cover">
+        <div class="ref">DOSSIER VRD-2026-013</div>
+        <h3>Statuts SAS<br>Atlas Industries</h3>
+      </div>
+      <div class="case-body">
+        <div class="meta-line"><span class="muted">Type</span><span>Constitution société</span></div>
+        <div class="meta-line"><span class="muted">Documents</span><span><b>12</b> pièces</span></div>
+        <div class="meta-line"><span class="muted">Conseiller</span><span>Y. Taleb</span></div>
+        <div class="meta-line"><span class="muted">Statut global</span><span class="badge badge-saisi">En cours</span></div>
+        <div class="progress"><span style="width:78%"></span></div>
+      </div>
+      <div class="case-foot">
+        <span class="muted" style="font-size:11.5px">Mis à jour aujourd'hui</span>
+        <button class="btn btn-gold"><i data-lucide="eye"></i> Consulter</button>
+      </div>
+    </div>
+
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+</body>
+</html>

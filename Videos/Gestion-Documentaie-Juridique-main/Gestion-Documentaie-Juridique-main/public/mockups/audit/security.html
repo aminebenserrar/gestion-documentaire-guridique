@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Security & Compliance · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  .gauge-card{background:#fff;border:1px solid var(--slate-200);border-radius:14px;padding:20px;box-shadow:var(--shadow-sm);text-align:center;position:relative;overflow:hidden}
+  .gauge-card .arc{width:160px;height:90px;margin:0 auto;position:relative}
+  .gauge-card svg{position:absolute;top:0;left:0}
+  .gauge-card .num{font-size:30px;font-weight:700;letter-spacing:-1px;margin-top:-6px}
+  .gauge-card .label{font-size:11px;color:var(--slate-500);text-transform:uppercase;letter-spacing:1px;margin-top:6px}
+  .alert{display:flex;gap:12px;padding:14px 16px;border-radius:12px;border:1px solid;align-items:flex-start}
+  .alert.red{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+  .alert.amber{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+  .alert.green{background:#ECFDF5;border-color:#A7F3D0;color:#065F46}
+</style>
+</head>
+<body data-role="audit" data-active="security">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Conformité / <b>Security &amp; Compliance Dashboard</b></div>
+      <h1>Posture de sécurité — score global 87 / 100</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="refresh-cw"></i> Re-scanner</button>
+      <button class="btn btn-gold"><i data-lucide="file-output"></i> Rapport mensuel</button>
+    </div>
+  </div>
+
+  <div class="grid-3" style="grid-template-columns:repeat(4,1fr)">
+    <div class="gauge-card">
+      <div class="arc"><svg width="160" height="90" viewBox="0 0 160 90"><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#E4E8EF" stroke-width="14"/><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="40"/></svg></div>
+      <div class="num" style="color:var(--green-500)">94</div>
+      <div class="label">Intégrité des hash</div>
+      <div style="font-size:11.5px;color:var(--slate-500);margin-top:6px">142 318 / 142 318 valides</div>
+    </div>
+    <div class="gauge-card">
+      <div class="arc"><svg width="160" height="90" viewBox="0 0 160 90"><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#E4E8EF" stroke-width="14"/><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="84"/></svg></div>
+      <div class="num" style="color:var(--amber-500)">62</div>
+      <div class="label">Adoption 2FA</div>
+      <div style="font-size:11.5px;color:var(--slate-500);margin-top:6px">796 / 1 284 utilisateurs</div>
+    </div>
+    <div class="gauge-card">
+      <div class="arc"><svg width="160" height="90" viewBox="0 0 160 90"><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#E4E8EF" stroke-width="14"/><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="22"/></svg></div>
+      <div class="num" style="color:var(--green-500)">98</div>
+      <div class="label">Disponibilité 30j</div>
+      <div style="font-size:11.5px;color:var(--slate-500);margin-top:6px">SLA 99.9% atteint</div>
+    </div>
+    <div class="gauge-card">
+      <div class="arc"><svg width="160" height="90" viewBox="0 0 160 90"><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#E4E8EF" stroke-width="14"/><path d="M10 80 A70 70 0 0 1 150 80" fill="none" stroke="#DC2626" stroke-width="14" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="150"/></svg></div>
+      <div class="num" style="color:var(--red-500)">32</div>
+      <div class="label">Anomalies détectées</div>
+      <div style="font-size:11.5px;color:var(--slate-500);margin-top:6px">12 critiques cette sem.</div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="grid-2" style="grid-template-columns:1fr 1fr">
+    <div class="card">
+      <div class="card-header"><h3>⚠ Alertes &amp; anomalies</h3><div class="sub">classées par criticité</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px">
+        <div class="alert red">
+          <i data-lucide="alert-octagon" style="width:22px;height:22px;flex-shrink:0;margin-top:2px"></i>
+          <div>
+            <div style="font-weight:700">Rejets massifs détectés — utilisateur @kidrissi</div>
+            <div style="font-size:12px;margin-top:4px">14 rejets sur 18 documents soumis ces 7 derniers jours (taux 78%). Pattern inhabituel comparé à la moyenne (4%).</div>
+            <div style="display:flex;gap:6px;margin-top:8px"><button class="btn btn-danger" style="padding:5px 12px;font-size:11.5px"><i data-lucide="user-x"></i> Suspendre</button><button class="btn btn-ghost" style="padding:5px 12px;font-size:11.5px">Investiguer</button></div>
+          </div>
+        </div>
+        <div class="alert red">
+          <i data-lucide="map-pin" style="width:22px;height:22px;flex-shrink:0;margin-top:2px"></i>
+          <div><div style="font-weight:700">Connexion depuis IP étrangère inhabituelle</div><div style="font-size:12px;margin-top:4px">@nbenali · 196.12.4.21 (Maroc) → 89.45.218.33 (Russie) à 03:14 UTC</div></div>
+        </div>
+        <div class="alert amber">
+          <i data-lucide="key-round" style="width:22px;height:22px;flex-shrink:0;margin-top:2px"></i>
+          <div><div style="font-weight:700">42 utilisateurs sans 2FA — département Saisie</div><div style="font-size:12px;margin-top:4px">Forcer l'activation avant le 30/05.</div></div>
+        </div>
+        <div class="alert amber">
+          <i data-lucide="hard-drive" style="width:22px;height:22px;flex-shrink:0;margin-top:2px"></i>
+          <div><div style="font-weight:700">Stockage à 84% — cluster archive-02</div><div style="font-size:12px;margin-top:4px">Provisionnement recommandé avant le 15/06.</div></div>
+        </div>
+        <div class="alert green">
+          <i data-lucide="check-circle-2" style="width:22px;height:22px;flex-shrink:0;margin-top:2px"></i>
+          <div><div style="font-weight:700">Audit RGPD trimestriel — passé avec succès</div><div style="font-size:12px;margin-top:4px">12/12 contrôles validés · prochain audit 30/08/2026.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>Activité de sécurité — 30 jours</h3><div class="sub">connexions, échecs, alertes</div></div>
+      <div class="card-body" style="height:340px"><canvas id="secChart"></canvas></div>
+    </div>
+  </div>
+
+  <div style="height:18px"></div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-header"><h3>Top actions à risque</h3></div>
+      <div class="card-body" style="font-size:12.5px;display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between"><span>Suppression de brouillons</span><b style="color:var(--red-500)">42</b></div>
+        <div class="progress"><span style="width:85%;background:linear-gradient(90deg,#EF4444,#B91C1C)"></span></div>
+        <div style="display:flex;justify-content:space-between"><span>Tentatives login échouées</span><b style="color:var(--amber-500)">28</b></div>
+        <div class="progress"><span style="width:60%;background:linear-gradient(90deg,#F59E0B,#D97706)"></span></div>
+        <div style="display:flex;justify-content:space-between"><span>Export PDF en lot</span><b>14</b></div>
+        <div class="progress"><span style="width:30%"></span></div>
+        <div style="display:flex;justify-content:space-between"><span>Modifications hors heures</span><b>9</b></div>
+        <div class="progress"><span style="width:18%"></span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Conformité réglementaire</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+        <div style="display:flex;justify-content:space-between"><span>RGPD / Loi 09-08</span><span class="badge badge-valide">Conforme</span></div>
+        <div style="display:flex;justify-content:space-between"><span>eIDAS Qualifié</span><span class="badge badge-valide">Conforme</span></div>
+        <div style="display:flex;justify-content:space-between"><span>ISO 27001:2022</span><span class="badge badge-valide">Conforme</span></div>
+        <div style="display:flex;justify-content:space-between"><span>NF Z42-013 (archivage)</span><span class="badge badge-valide">Conforme</span></div>
+        <div style="display:flex;justify-content:space-between"><span>SOC 2 Type II</span><span class="badge badge-saisi">En cours</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Top utilisateurs surveillés</h3></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div>@kidrissi · K. Idrissi</div><span class="badge badge-rejete">Risque élevé</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div>@nbenali · N. Benali</div><span class="chip" style="background:var(--amber-100);color:#92400E;border-color:#FDE68A">Anomalie IP</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div>@veridia · Cabinet Veridia</div><span class="chip">52 lectures</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><div>@ytaleb · Y. Taleb</div><span class="badge badge-valide">Normal</span></div>
+      </div>
+    </div>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+<script>
+window.addEventListener('load',()=>{
+  const labels=Array.from({length:30},(_,i)=>(i+1)+'');
+  new Chart(document.getElementById('secChart'),{type:'line',data:{labels,datasets:[
+    {label:'Connexions OK',data:labels.map(()=>800+Math.random()*200),borderColor:'#16A34A',backgroundColor:'rgba(22,163,74,.08)',fill:true,tension:.35,borderWidth:2},
+    {label:'Échecs login',data:labels.map(()=>Math.random()*40),borderColor:'#F59E0B',backgroundColor:'rgba(245,158,11,.08)',fill:true,tension:.35,borderWidth:2},
+    {label:'Alertes',data:labels.map(()=>Math.random()*15),borderColor:'#DC2626',backgroundColor:'rgba(220,38,38,.08)',fill:true,tension:.35,borderWidth:2}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8}}},scales:{y:{grid:{color:'#EEF1F6'}},x:{grid:{display:false}}}}});
+});
+</script>
+</body>
+</html>

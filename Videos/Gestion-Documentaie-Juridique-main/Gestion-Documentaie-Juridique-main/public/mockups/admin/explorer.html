@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Explorateur Global · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-role="admin" data-active="explorer">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Pilotage / <b>Explorateur Global des Archives</b></div>
+      <h1>142 318 documents — vue forensique complète</h1>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtres avancés</button>
+      <button class="btn btn-ghost"><i data-lucide="download"></i> CSV</button>
+      <button class="btn btn-gold"><i data-lucide="shield-check"></i> Vérifier intégrité</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <div class="field"><i data-lucide="calendar" style="width:14px;height:14px"></i><input type="date" value="2026-01-01"></div>
+      <div class="field"><i data-lucide="calendar" style="width:14px;height:14px"></i><input type="date" value="2026-05-26"></div>
+      <div class="field"><i data-lucide="folder" style="width:14px;height:14px"></i>
+        <select><option>Type — Tous</option><option>Contrat</option><option>Procuration</option><option>Statuts</option><option>Acte notarié</option></select>
+      </div>
+      <div class="field"><i data-lucide="user" style="width:14px;height:14px"></i>
+        <select><option>Auteur — Tous</option><option>Nora Benali</option><option>Youssef Taleb</option></select>
+      </div>
+      <div class="field"><i data-lucide="hash" style="width:14px;height:14px"></i><input placeholder="Hash d'intégrité (0x…)" style="width:220px"></div>
+      <div class="field"><i data-lucide="circle" style="width:14px;height:14px"></i>
+        <select><option>Statut — Tous</option><option>Saisi</option><option>Validé</option><option>Archivé</option><option>Rejeté</option></select>
+      </div>
+      <button class="btn btn-navy" style="margin-left:auto"><i data-lucide="search"></i> Rechercher</button>
+    </div>
+    <table class="data">
+      <thead><tr>
+        <th style="width:30px"><input type="checkbox"></th>
+        <th>ID</th><th>Document</th><th>Type</th><th>Auteur</th><th>Date saisie</th><th>Hash</th><th>Statut</th><th></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div style="padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--slate-200);font-size:12.5px;color:var(--slate-500)">
+      <div>Affichage <b>1–10</b> sur <b>142 318</b> documents</div>
+      <div style="display:flex;gap:6px"><button class="btn btn-ghost"><i data-lucide="chevron-left"></i></button><button class="btn btn-ghost">1</button><button class="btn btn-navy">2</button><button class="btn btn-ghost">3</button><button class="btn btn-ghost"><i data-lucide="chevron-right"></i></button></div>
+    </div>
+  </div>
+
+  <!-- Side panel: certificat -->
+  <aside class="side-panel" id="panel">
+    <header>
+      <div>
+        <div style="font-size:11px;letter-spacing:1px;color:var(--gold-600);text-transform:uppercase;font-weight:700">Certificat d'intégrité</div>
+        <div style="font-size:15px;font-weight:700;color:var(--navy-900)" id="p-title">DOC-09182 · Contrat Bail Commercial</div>
+      </div>
+      <button class="icon-btn" onclick="document.getElementById('panel').classList.remove('open')"><i data-lucide="x"></i></button>
+    </header>
+    <div class="body">
+      <div class="cert">
+        <div class="seal"><i data-lucide="lock" style="width:32px;height:32px"></i></div>
+        <h2 style="text-align:center">CERTIFIÉ &amp; SCELLÉ</h2>
+        <p style="text-align:center;color:var(--slate-500);font-size:11px;margin:0 0 18px">LexVault v3.2 · ISO 27001 · eIDAS</p>
+        <div style="display:grid;grid-template-columns:1fr 120px;gap:18px;align-items:center">
+          <div style="font-size:12px;color:var(--slate-700);line-height:1.8">
+            <div><b>Émis le :</b> 12/03/2026 09:42 UTC</div>
+            <div><b>Auteur :</b> Nora Benali</div>
+            <div><b>Validé par :</b> Youssef Taleb</div>
+            <div><b>Archivé par :</b> Salma Kettani</div>
+            <div><b>Algorithme :</b> SHA-256</div>
+            <div><b>Taille :</b> 2.4 MB</div>
+            <div style="margin-top:8px"><b>Hash :</b><br><span class="text-mono" style="font-size:11px;word-break:break-all">0x8F4A91E3C7B62D4F1A95B83C6E2D8F7A9C4E1B2D</span></div>
+          </div>
+          <div class="qr"></div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <h4 style="margin:0 0 10px;color:var(--navy-900)">Chaîne de custody</h4>
+      <div class="timeline">
+        <div class="step done"><h4>Saisi</h4><div class="time">12/03 09:42 · Nora Benali · IP 196.12.4.21</div></div>
+        <div class="step done"><h4>Validé</h4><div class="time">13/03 14:17 · Youssef Taleb · 2FA OK</div></div>
+        <div class="step done"><h4>Archivé &amp; scellé</h4><div class="time">13/03 14:31 · Salma Kettani · Hash vérifié</div></div>
+      </div>
+    </div>
+  </aside>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+const rows=[
+  {id:'DOC-09182',name:'Contrat Bail Commercial — Veridia SARL',type:'Contrat',author:'Nora Benali',date:'12/03/26',hash:'0x8F4A…2D4F',status:'archive'},
+  {id:'DOC-09181',name:'Procuration générale — Berrada A.',type:'Procuration',author:'Nora Benali',date:'12/03/26',hash:'0x71C2…9A02',status:'valide'},
+  {id:'DOC-09180',name:'Statuts SAS Atlas Industries',type:'Statuts',author:'Karim Idrissi',date:'12/03/26',hash:'0x4E18…F9B7',status:'saisi'},
+  {id:'DOC-09179',name:'Avenant n°4 — Société FOM',type:'Avenant',author:'Nora Benali',date:'11/03/26',hash:'0xA923…8C11',status:'rejete'},
+  {id:'DOC-09178',name:'Acte notarié vente villa Anfa',type:'Acte',author:'Karim Idrissi',date:'11/03/26',hash:'0xCD41…20EF',status:'archive'},
+  {id:'DOC-09177',name:'Pacte d\'associés Cabinet Loyer',type:'Pacte',author:'Nora Benali',date:'10/03/26',hash:'0x6B7E…44A1',status:'valide'},
+  {id:'DOC-09176',name:'Convention CDI — DRH Maroc',type:'Contrat',author:'Karim Idrissi',date:'10/03/26',hash:'0x1F92…77C8',status:'archive'},
+  {id:'DOC-09175',name:'Mainlevée hypothèque Casa-Rabat',type:'Acte',author:'Nora Benali',date:'09/03/26',hash:'0x3AB1…E5F0',status:'saisi'},
+  {id:'DOC-09174',name:'Procès-verbal AGE — TechAtlas',type:'PV',author:'Karim Idrissi',date:'09/03/26',hash:'0xB408…11D9',status:'valide'},
+  {id:'DOC-09173',name:'Bail emphytéotique terrain Tanger',type:'Bail',author:'Nora Benali',date:'08/03/26',hash:'0x55F0…9123',status:'rejete'}
+];
+const tbody=document.getElementById('rows');
+const map={saisi:'badge-saisi',valide:'badge-valide',archive:'badge-archive',rejete:'badge-rejete'};
+const lbl={saisi:'Saisi',valide:'Validé',archive:'Archivé',rejete:'Rejeté'};
+tbody.innerHTML=rows.map(r=>`<tr>
+  <td><input type="checkbox"></td>
+  <td class="cell-id">${r.id}</td>
+  <td><div style="font-weight:600">${r.name}</div></td>
+  <td><span class="chip">${r.type}</span></td>
+  <td>${r.author}</td>
+  <td>${r.date}</td>
+  <td class="cell-mono">${r.hash}</td>
+  <td><span class="badge ${map[r.status]}">${lbl[r.status]}</span></td>
+  <td><button class="btn btn-ghost" onclick="document.getElementById('panel').classList.add('open');document.getElementById('p-title').textContent='${r.id} · ${r.name}'"><i data-lucide="shield"></i> Certif.</button></td>
+</tr>`).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

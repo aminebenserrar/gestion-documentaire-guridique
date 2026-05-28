@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calendrier Juridique · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-role="juridique" data-active="calendar">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Workflow / <b>Calendrier Juridique</b></div>
+      <h1>Mai 2026 — 12 échéances · 4 critiques cette semaine</h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-ghost"><i data-lucide="chevron-left"></i></button>
+      <button class="btn btn-ghost">Aujourd'hui</button>
+      <button class="btn btn-ghost"><i data-lucide="chevron-right"></i></button>
+      <span style="width:8px"></span>
+      <button class="btn btn-ghost">Mois</button>
+      <button class="btn btn-navy">Sem.</button>
+      <button class="btn btn-ghost">Jour</button>
+      <button class="btn btn-gold"><i data-lucide="plus"></i> Nouvelle échéance</button>
+    </div>
+  </div>
+
+  <div class="grid-2" style="grid-template-columns:1fr 320px">
+    <div class="card">
+      <div class="card-header">
+        <h3>Mai 2026</h3>
+        <div style="display:flex;gap:10px;font-size:11.5px;color:var(--slate-500);align-items:center">
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red-500);vertical-align:middle"></span> Échéance critique</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--amber-500);vertical-align:middle"></span> Renouvellement</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green-500);vertical-align:middle"></span> Validation</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--navy-800);vertical-align:middle"></span> Audience</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="cal-head"><div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div></div>
+        <div class="cal-grid" id="grid"></div>
+      </div>
+    </div>
+
+    <div class="col-flex">
+      <div class="card">
+        <div class="card-header"><h3>Aujourd'hui · 26 mai</h3><div class="sub">3 échéances</div></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:12px">
+          <div style="border-left:3px solid var(--red-500);padding:8px 12px;background:var(--red-100);border-radius:8px">
+            <div style="font-size:11px;color:var(--red-500);font-weight:700">14:00 · CRITIQUE</div>
+            <div style="font-weight:600">Audience tribunal — Veridia c/ FOM</div>
+            <div class="muted" style="font-size:11.5px">DOC-09182 · Salle 4 · Tribunal de commerce</div>
+          </div>
+          <div style="border-left:3px solid var(--amber-500);padding:8px 12px;background:var(--amber-100);border-radius:8px">
+            <div style="font-size:11px;color:#92400E;font-weight:700">17:00 · RENOUVELLEMENT</div>
+            <div style="font-weight:600">Bail commercial — Atlas Industries</div>
+            <div class="muted" style="font-size:11.5px">DOC-09180 · expire à 23:59</div>
+          </div>
+          <div style="border-left:3px solid var(--green-500);padding:8px 12px;background:var(--green-100);border-radius:8px">
+            <div style="font-size:11px;color:#15803D;font-weight:700">18:00 · VALIDATION</div>
+            <div style="font-weight:600">Pacte d'actionnaires TechVentures</div>
+            <div class="muted" style="font-size:11.5px">DOC-09167 · à signer</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3>Cette semaine</h3></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:10px;font-size:12.5px">
+          <div><b>27 mai</b> — Renouvellement assurance flotte (DOC-09150)</div>
+          <div><b>28 mai</b> — Délai de prescription contrat IT (DOC-09164)</div>
+          <div><b>29 mai</b> — AG ordinaire Atlas Industries</div>
+          <div><b>30 mai</b> — Fin période d'essai CDI Maroc (DOC-09176)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+<script>
+const events={
+  3:[{c:'b-amber',t:'Renouv. assurance'}],
+  7:[{c:'b-green',t:'Valid. PV TechAtlas'}],
+  10:[{c:'b-navy',t:'Audience Tanger'},{c:'b-amber',t:'Bail Anfa'}],
+  14:[{c:'b-green',t:'Validation 4 docs'}],
+  17:[{c:'b-red',t:'CRITIQUE Veridia'},{c:'b-navy',t:'AG Atlas'}],
+  21:[{c:'b-amber',t:'Renouv. CDI DRH'}],
+  23:[{c:'b-green',t:'Valid. statuts SAS'}],
+  26:[{c:'b-red',t:'14:00 Audience'},{c:'b-amber',t:'17:00 Bail'},{c:'b-green',t:'18:00 Pacte'}],
+  27:[{c:'b-amber',t:'Renouv. flotte'}],
+  28:[{c:'b-red',t:'Prescription IT'}],
+  30:[{c:'b-navy',t:'Fin période essai'}]
+};
+const grid=document.getElementById('grid');
+// May 2026 starts on Friday. Show 6 weeks
+let html='';
+for(let i=0;i<3;i++) html+=`<div class="cal-day muted"><div class="num">${28+i}</div></div>`; // Apr filler? actually start Fri = empty 4 days (Mon-Thu)
+// Simpler: 0..41 cells
+grid.innerHTML='';
+const startOffset=4; // Mon..Thu of previous month
+const daysInMonth=31;
+let cells=[];
+for(let i=0;i<startOffset;i++) cells.push({n:27+i,muted:true});
+for(let d=1;d<=daysInMonth;d++) cells.push({n:d,today:d===26});
+let next=1;while(cells.length<42) cells.push({n:next++,muted:true});
+grid.innerHTML=cells.map(c=>{
+  const evs=!c.muted&&events[c.n]?events[c.n]:[];
+  return `<div class="cal-day ${c.muted?'muted':''} ${c.today?'today':''}">
+    <div class="num">${c.n}</div>
+    ${evs.slice(0,3).map(e=>`<span class="ev ${e.c}">${e.t}</span>`).join('')}
+    ${evs.length>3?`<div class="muted" style="font-size:10px;margin-top:3px">+${evs.length-3} autres</div>`:''}
+  </div>`;
+}).join('');
+lucide.createIcons();
+</script>
+</body>
+</html>

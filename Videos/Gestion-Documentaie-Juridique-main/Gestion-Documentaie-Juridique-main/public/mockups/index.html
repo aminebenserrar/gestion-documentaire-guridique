@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LexVault · Galerie des écrans</title>
+<link rel="stylesheet" href="assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body{background:var(--navy-900);color:#fff;font-family:'Inter',sans-serif;margin:0;min-height:100vh}
+  .hero{padding:60px 8% 30px;background:radial-gradient(circle at top right,rgba(201,162,75,.18),transparent 50%),var(--navy-900)}
+  .hero .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(201,162,75,.12);border:1px solid rgba(201,162,75,.3);color:var(--gold-500);padding:6px 12px;border-radius:999px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+  .hero h1{font-size:42px;margin:18px 0 8px;letter-spacing:-1px}
+  .hero p{color:rgba(255,255,255,.65);font-size:15px;max-width:680px}
+  .grid{padding:30px 8% 80px;display:grid;gap:30px}
+  .role-block h2{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-500);margin:0 0 6px}
+  .role-block .lead{color:rgba(255,255,255,.55);font-size:13px;margin:0 0 18px}
+  .screens{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .screen{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;text-decoration:none;color:#fff;transition:.2s;display:flex;flex-direction:column;gap:10px}
+  .screen:hover{transform:translateY(-3px);border-color:var(--gold-500);background:rgba(201,162,75,.06)}
+  .screen .ic{width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--navy-700),var(--navy-600));display:grid;place-items:center;color:var(--gold-500)}
+  .screen h3{margin:0;font-size:15px}
+  .screen p{margin:0;color:rgba(255,255,255,.55);font-size:12.5px}
+  .screen .arrow{margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--gold-500);font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+</style>
+</head>
+<body>
+  <section class="hero">
+    <span class="badge">⚖ LexVault Enterprise</span>
+    <h1>Galerie des 18 écrans · GED Juridique</h1>
+    <p>Maquettes haute-fidélité de la plateforme — 6 rôles, 18 espaces de travail interactifs. Tableaux de bord, Kanban, Vault, Timeline, Audit, Portail Client.</p>
+  </section>
+
+  <div class="grid">
+
+    <div class="role-block">
+      <h2>Module 1 · Administrateur</h2>
+      <p class="lead">Le Superviseur — supervision système, intégrité, gouvernance.</p>
+      <div class="screens">
+        <a class="screen" href="admin/command-center.html"><div class="ic"><i data-lucide="gauge-circle"></i></div><h3>System Command Center</h3><p>KPIs, courbe annuelle, heatmap des connexions.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="admin/explorer.html"><div class="ic"><i data-lucide="database"></i></div><h3>Explorateur Global</h3><p>Tableau avec filtres avancés + certificat latéral.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="admin/org-chart.html"><div class="ic"><i data-lucide="users-round"></i></div><h3>Organigramme & Users</h3><p>Tree-view des rôles + DataGrid de gestion.</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <h2>Module 2 · Gestionnaire de Saisie</h2>
+      <p class="lead">La Productivité — numérisation, brouillons, indexation.</p>
+      <div class="screens">
+        <a class="screen" href="saisie/dashboard.html"><div class="ic"><i data-lucide="activity"></i></div><h3>Mes Statistiques</h3><p>Objectif hebdo donut + historique d'activité.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="saisie/upload.html"><div class="ic"><i data-lucide="upload-cloud"></i></div><h3>Mass Upload Center</h3><p>Drag &amp; drop XXL + barres de progression live.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="saisie/drafts.html"><div class="ic"><i data-lucide="file-stack"></i></div><h3>Brouillons & Saisies</h3><p>Rich list avec vignettes PDF.</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <h2>Module 3 · Responsable Juridique</h2>
+      <p class="lead">Le Workflow — révision, validation, échéances.</p>
+      <div class="screens">
+        <a class="screen" href="juridique/kanban.html"><div class="ic"><i data-lucide="kanban-square"></i></div><h3>Kanban Validation</h3><p>3 colonnes drag &amp; drop façon Trello/Jira.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="juridique/review-lab.html"><div class="ic"><i data-lucide="flask-conical"></i></div><h3>Laboratoire Révision</h3><p>Split-screen : visionneuse PDF + métadonnées.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="juridique/calendar.html"><div class="ic"><i data-lucide="calendar-days"></i></div><h3>Calendrier Juridique</h3><p>Agenda mensuel avec pastilles d'échéance.</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <h2>Module 4 · Archiviste</h2>
+      <p class="lead">Le Coffre-fort sécurisé — scellement et rétention.</p>
+      <div class="screens">
+        <a class="screen" href="archiviste/vault.html"><div class="ic"><i data-lucide="folder-lock"></i></div><h3>Le Vault (Drive)</h3><p>Explorateur de dossiers Année / Catégorie.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="archiviste/retention.html"><div class="ic"><i data-lucide="timer"></i></div><h3>Plan de Rétention</h3><p>Frise horizontale 1/5/10 ans avant destruction.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="archiviste/sealing.html"><div class="ic"><i data-lucide="shield-plus"></i></div><h3>Salle de Scellement</h3><p>Certificat d'intégrité, QR, hash 0x…</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <h2>Module 5 · Auditeur</h2>
+      <p class="lead">Data Visualisation — conformité et traçabilité.</p>
+      <div class="screens">
+        <a class="screen" href="audit/security.html"><div class="ic"><i data-lucide="shield-alert"></i></div><h3>Security & Compliance</h3><p>Jauges Vert/Orange/Rouge, alertes anomalies.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="audit/audit-trail.html"><div class="ic"><i data-lucide="terminal"></i></div><h3>Live Audit Trail</h3><p>Terminal de logs LogEvenement plein écran.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="audit/reports.html"><div class="ic"><i data-lucide="file-output"></i></div><h3>Générateur de Rapports</h3><p>Aperçu A4 dynamique + options d'export.</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+    <div class="role-block">
+      <h2>Module 6 · Client / Consultant</h2>
+      <p class="lead">Le Portail VIP — lecture seule, expérience luxueuse.</p>
+      <div class="screens">
+        <a class="screen" href="client/portal.html"><div class="ic"><i data-lucide="crown"></i></div><h3>Portail Premium</h3><p>Interface épurée + Omnisearch central.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="client/gallery.html"><div class="ic"><i data-lucide="gallery-vertical-end"></i></div><h3>Galerie des Dossiers</h3><p>Grandes cartes avec bouton Consulter.</p><span class="arrow">Ouvrir →</span></a>
+        <a class="screen" href="client/timeline.html"><div class="ic"><i data-lucide="milestone"></i></div><h3>Timeline du Dossier</h3><p>Fil d'actualité vertical étape par étape.</p><span class="arrow">Ouvrir →</span></a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

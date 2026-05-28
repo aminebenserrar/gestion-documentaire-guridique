@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Portail Premium · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .hero-portal{
+    background:radial-gradient(circle at 70% 0%,rgba(201,162,75,.18),transparent 50%),
+               linear-gradient(180deg,#0B1F3A 0%,#06132A 100%);
+    color:#fff;border-radius:18px;padding:60px 40px 40px;position:relative;overflow:hidden;
+    border:1px solid rgba(201,162,75,.18);
+  }
+  .hero-portal::after{content:"⚖";position:absolute;font-size:380px;opacity:.04;right:-40px;top:-80px;color:var(--gold-500)}
+  .hero-portal .crest{display:inline-flex;align-items:center;gap:10px;background:rgba(201,162,75,.1);border:1px solid rgba(201,162,75,.3);padding:6px 14px;border-radius:999px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-500);font-weight:700;margin-bottom:24px}
+  .hero-portal h1{font-size:38px;margin:0 0 8px;letter-spacing:-1px;font-weight:600}
+  .hero-portal .lead{color:rgba(255,255,255,.7);font-size:16px;max-width:560px;margin:0 0 30px}
+  .big-search{position:relative;max-width:720px}
+  .big-search input{width:100%;height:64px;border:0;border-radius:14px;padding:0 60px 0 60px;font-size:16px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.18);outline:none;color:var(--navy-900)}
+  .big-search input::placeholder{color:var(--slate-500)}
+  .big-search i.search-i{position:absolute;left:22px;top:50%;transform:translateY(-50%);color:var(--gold-600);width:22px;height:22px}
+  .big-search button{position:absolute;right:8px;top:8px;bottom:8px;background:linear-gradient(180deg,var(--gold-500),var(--gold-600));border:0;color:#fff;padding:0 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+  .quick{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .quick a{display:inline-flex;gap:6px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.85);text-decoration:none;font-size:12.5px}
+  .quick a:hover{background:rgba(201,162,75,.1);border-color:var(--gold-500);color:#fff}
+  .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:24px}
+  .stat-row .s{padding:18px;background:#fff;border-radius:14px;border:1px solid var(--slate-200);box-shadow:var(--shadow-sm)}
+  .stat-row .s .v{font-size:24px;font-weight:700;color:var(--navy-900)}
+  .stat-row .s .l{font-size:11px;color:var(--slate-500);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+</style>
+</head>
+<body data-role="client" data-active="portal">
+<template id="page-content">
+
+  <div class="hero-portal">
+    <div class="crest">⚖ Portail Premium · Lecture seule</div>
+    <h1>Bienvenue, Cabinet Veridia</h1>
+    <p class="lead">Accédez à l'ensemble de vos dossiers juridiques scellés, consultez vos contrats et suivez l'avancement en temps réel — dans un environnement chiffré et certifié eIDAS.</p>
+    <div class="big-search">
+      <i data-lucide="search" class="search-i"></i>
+      <input placeholder="Rechercher un contrat, un dossier, une référence…">
+      <button>Rechercher</button>
+    </div>
+    <div class="quick">
+      <a href="#"><i data-lucide="clock" style="width:14px;height:14px"></i> Récents</a>
+      <a href="#"><i data-lucide="star" style="width:14px;height:14px"></i> Favoris</a>
+      <a href="#"><i data-lucide="bell" style="width:14px;height:14px"></i> Notifications (3)</a>
+      <a href="gallery.html"><i data-lucide="folder" style="width:14px;height:14px"></i> Tous mes dossiers</a>
+      <a href="timeline.html"><i data-lucide="milestone" style="width:14px;height:14px"></i> Suivi en temps réel</a>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="s"><div class="v">12</div><div class="l">Dossiers actifs</div></div>
+    <div class="s"><div class="v">184</div><div class="l">Documents disponibles</div></div>
+    <div class="s"><div class="v">3</div><div class="l">En cours de traitement</div></div>
+    <div class="s"><div class="v" style="color:var(--gold-600)">100%</div><div class="l">Confidentialité chiffrée</div></div>
+  </div>
+
+  <div style="height:30px"></div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header"><h3>Documents récemment consultés</h3><div class="sub">vos 5 dernières lectures</div></div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--slate-200)">
+          <div class="thumb"></div>
+          <div style="flex:1"><div style="font-weight:600;color:var(--navy-900)">Contrat de Bail Commercial Veridia SARL</div><div class="muted" style="font-size:11.5px;margin-top:2px">Consulté il y a 12 min · 14 pages</div></div>
+          <span class="badge badge-archive">Archivé</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--slate-200)">
+          <div class="thumb"></div>
+          <div style="flex:1"><div style="font-weight:600;color:var(--navy-900)">Pacte d'associés — Cabinet Loyer</div><div class="muted" style="font-size:11.5px;margin-top:2px">Consulté hier · 18 pages</div></div>
+          <span class="badge badge-valide">Validé</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--slate-200)">
+          <div class="thumb"></div>
+          <div style="flex:1"><div style="font-weight:600;color:var(--navy-900)">Convention CDI — DRH Maroc</div><div class="muted" style="font-size:11.5px;margin-top:2px">Consulté il y a 3 j · 6 pages</div></div>
+          <span class="badge badge-archive">Archivé</span>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center">
+          <div class="thumb"></div>
+          <div style="flex:1"><div style="font-weight:600;color:var(--navy-900)">Procuration générale Berrada</div><div class="muted" style="font-size:11.5px;margin-top:2px">Consulté il y a 5 j · 3 pages</div></div>
+          <span class="badge badge-valide">Validé</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3>Notifications &amp; mises à jour</h3><div class="sub">temps réel</div></div>
+      <div class="card-body">
+        <div class="timeline">
+          <div class="step current"><h4>Document en cours d'archivage</h4><div class="time">Aujourd'hui · 14:32</div><p>Acte de cession parts ABC/XYZ — scellement définitif en cours par l'archiviste.</p></div>
+          <div class="step done"><h4>Nouveau document disponible <span class="badge badge-valide" style="margin-left:6px">Validé</span></h4><div class="time">Hier · 16:08</div><p>Le Pacte d'associés Cabinet Loyer a été validé et est consultable.</p></div>
+          <div class="step done"><h4>Audience programmée</h4><div class="time">Lundi · 09:00</div><p>Audience du 26/05 au tribunal de commerce, salle 4.</p></div>
+          <div class="step done"><h4>Conseiller dédié assigné</h4><div class="time">23/05 · 11:00</div><p>Maître Y. Taleb suit désormais votre dossier Veridia.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="height:24px"></div>
+
+  <div class="card" style="background:linear-gradient(135deg,#06132A,#0B1F3A);color:#fff;border-color:var(--navy-700)">
+    <div class="card-body" style="display:flex;align-items:center;gap:30px;padding:30px">
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--gold-500),var(--gold-600));display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;flex-shrink:0">YT</div>
+      <div style="flex:1">
+        <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-500);font-weight:700">Votre conseiller dédié</div>
+        <div style="font-size:20px;font-weight:600;margin-top:4px">Maître Youssef Taleb</div>
+        <div style="color:rgba(255,255,255,.65);font-size:13px;margin-top:4px">Responsable juridique · disponible aujourd'hui jusqu'à 19:00</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ghost" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#fff"><i data-lucide="phone"></i> Appeler</button>
+        <button class="btn btn-gold"><i data-lucide="message-square"></i> Message</button>
+      </div>
+    </div>
+  </div>
+
+</template>
+<script src="../assets/js/layout.js"></script>
+</body>
+</html>

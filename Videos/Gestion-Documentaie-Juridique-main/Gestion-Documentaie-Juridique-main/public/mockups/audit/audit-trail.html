@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Live Audit Trail · LexVault</title>
+<link rel="stylesheet" href="../assets/css/design.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-role="audit" data-active="trail">
+<template id="page-content">
+
+  <div class="page-title">
+    <div>
+      <div class="crumbs">Conformité / <b>Live Audit Trail</b></div>
+      <h1>Journal des événements — 8 412 928 entrées · LIVE</h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span class="chip" style="background:#0A1322;border-color:#16A34A;color:#86EFAC"><span style="display:inline-block;width:8px;height:8px;background:#22C55E;border-radius:50%;animation:blink 1.2s infinite"></span> LIVE</span>
+      <button class="btn btn-ghost"><i data-lucide="pause"></i></button>
+      <button class="btn btn-ghost"><i data-lucide="filter"></i> Filtres</button>
+      <button class="btn btn-gold"><i data-lucide="download"></i> Export CSV</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:18px">
+    <div class="filter-bar">
+      <div class="field"><i data-lucide="calendar" style="width:14px;height:14px"></i><input type="datetime-local" value="2026-05-26T00:00"></div>
+      <div class="field"><i data-lucide="calendar" style="width:14px;height:14px"></i><input type="datetime-local" value="2026-05-26T17:00"></div>
+      <div class="field"><i data-lucide="user" style="width:14px;height:14px"></i><input placeholder="Utilisateur"></div>
+      <div class="field"><i data-lucide="globe" style="width:14px;height:14px"></i><input placeholder="IP source"></div>
+      <div class="field"><i data-lucide="zap" style="width:14px;height:14px"></i>
+        <select><option>Action — Toutes</option><option>CREATION</option><option>VALIDATION</option><option>REJET</option><option>ARCHIVAGE</option><option>LECTURE</option><option>LOGIN</option><option>EXPORT</option></select>
+      </div>
+      <div class="field"><i data-lucide="circle" style="width:14px;height:14px"></i>
+        <select><option>Niveau — Tous</option><option>INFO</option><option>WARN</option><option>ERROR</option></select>
+      </div>
+      <button class="btn btn-navy" style="margin-left:auto"><i data-lucide="search"></i> Filtrer</button>
+    </div>
+  </div>
+
+  <div class="terminal" style="min-height:560px">
+    <header>
+      <div class="b"></div><div class="b y"></div><div class="b g"></div>
+      <div style="margin-left:auto;color:#7DD3FC;font-size:11px">lexvault@audit:~$ tail -f /var/log/lexvault/events.log</div>
+    </header>
+    <div class="row" style="font-weight:700;border-bottom:1px solid rgba(255,255,255,.15);color:#94A3B8">
+      <div>ID</div><div>TIMESTAMP</div><div>IP</div><div>UTILISATEUR</div><div>ACTION · DÉTAILS</div>
+    </div>
+    <div id="logs"></div>
+  </div>
+
+</template>
+
+<script src="../assets/js/layout.js"></script>
+<script>
+const acts=[
+  {a:'ARCHIVAGE',cls:'',msg:'DOC-09182 hash=0x8F4A…2D4F retention=10y'},
+  {a:'VALIDATION',cls:'',msg:'DOC-09181 by=ytaleb sla_ms=4218'},
+  {a:'CREATION',cls:'',msg:'DOC-09183 size=2.4MB pages=14 ocr=fr'},
+  {a:'LOGIN',cls:'',msg:'2FA=OK device="Chrome 124 / Win11" geo=Casablanca,MA'},
+  {a:'LECTURE',cls:'',msg:'DOC-09176 by=veridia portal=client'},
+  {a:'EXPORT',cls:'warn',msg:'BATCH 124 docs format=zip+pdf'},
+  {a:'REJET',cls:'warn',msg:'DOC-09179 motif="Signature manquante p.3"'},
+  {a:'LOGIN_FAIL',cls:'err',msg:'attempts=3 lockout=15min ip_blocked'},
+  {a:'INTEGRITY_CHECK',cls:'',msg:'OK 142318/142318 hashes valid'},
+  {a:'PERM_CHANGE',cls:'warn',msg:'@nbenali role+="export" granted_by=adriss'},
+  {a:'DESTRUCTION',cls:'err',msg:'DOC-04102 plan=retention permanent_delete'},
+  {a:'SEAL',cls:'',msg:'DOC-09177 timestamp_authority="Barid eSign MA"'},
+];
+const ips=['196.12.4.21','196.45.182.7','41.249.128.4','89.45.218.33','105.66.4.19','196.78.144.2'];
+const usrs=['adriss','ytaleb','nbenali','kidrissi','skettani','olahlou','veridia'];
+function pad(n,l){return String(n).padStart(l,'0')}
+function ts(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1,2)+'-'+pad(d.getDate(),2)+'T'+pad(d.getHours(),2)+':'+pad(d.getMinutes(),2)+':'+pad(d.getSeconds(),2)+'.'+pad(d.getMilliseconds(),3)+'Z'}
+function row(){
+  const a=acts[Math.floor(Math.random()*acts.length)];
+  const id=String(8412928-Math.floor(Math.random()*100)).padStart(7,'0');
+  return `<div class="row">
+    <div class="id">#${id}</div>
+    <div class="ts">${ts()}</div>
+    <div class="ip">${ips[Math.floor(Math.random()*ips.length)]}</div>
+    <div class="usr">@${usrs[Math.floor(Math.random()*usrs.length)]}</div>
+    <div class="act ${a.cls}">[${a.a}] ${a.msg}</div>
+  </div>`;
+}
+const logs=document.getElementById('logs');
+let html='';for(let i=0;i<28;i++) html+=row();logs.innerHTML=html;
+setInterval(()=>{logs.insertAdjacentHTML('afterbegin',row());if(logs.children.length>40)logs.removeChild(logs.lastElementChild);},1100);
+</script>
+<style>@keyframes blink{50%{opacity:.2}}</style>
+</body>
+</html>
